@@ -1,4 +1,4 @@
-__This text is auto-generated from comments in the module code. To edit the contents of this page, please edit the comments in `bess/protobuf` in the main BESS repository. To re-generate this page, check out and compile [this repository](https://github.com/justinemarie/protoc-gen-doc), build and install, and then run the included generate_bess_module_docs.sh script in the bess/protobuf directory.__
+__This text is auto-generated from comments in the module code. To edit the contents of this page, please edit the comments in `bess/protobuf` in the main BESS repository. To re-generate this page, check out and compile [protoc-gen-doc](https://github.com/pseudomuto/protoc-gen-doc), build and install, and then run the included generate_bess_module_docs.sh script in the bess/protobuf directory.__
 <a name="top"/>
 
 
@@ -14,7 +14,7 @@ __This text is auto-generated from comments in the module code. To edit the cont
 
 ### ACL()
 The module ACL creates an access control module which by default blocks all traffic, unless it contains a rule which specifies otherwise.
-Examples of ACL can be found in [acl.bess](https://github.com/NetSys/bess/blob/master/bessctl/conf/samples/acl.bess)
+Examples of ACL can be found in [acl.bess](https://github.com/omec-project/bess/blob/master/bessctl/conf/samples/acl.bess)
 
 __Input Gates__: 1
 __Output Gates__: 1
@@ -208,7 +208,7 @@ The ExactMatch module splits packets along output gates according to exact match
 To instantiate an ExactMatch module, you must specify which fields in the packet to match over. You can add rules using the function `ExactMatch.add(...)`
 Fields may be stored either in the packet data or its metadata attributes.
 An example script using the ExactMatch code is found
-in [`bess/bessctl/conf/samples/exactmatch.bess`](https://github.com/NetSys/bess/blob/master/bessctl/conf/samples/exactmatch.bess).
+in [`bess/bessctl/conf/samples/exactmatch.bess`](https://github.com/omec-project/bess/blob/master/bessctl/conf/samples/exactmatch.bess).
 
 __Input Gates__: 1
 __Output Gates__: many (configurable)
@@ -355,7 +355,7 @@ will prepend a 8-byte header:
    `de ad be ef <xx> <xx> 12 34`
 where the 2-byte `<xx> <xx>` comes from the value of metadata attribute `'foo'`
 for each packet.
-An example script using GenericEncap is in [`bess/bessctl/conf/samples/generic_encap.bess`](https://github.com/NetSys/bess/blob/master/bessctl/conf/samples/generic_encap.bess).
+An example script using GenericEncap is in [`bess/bessctl/conf/samples/generic_encap.bess`](https://github.com/omec-project/bess/blob/master/bessctl/conf/samples/generic_encap.bess).
 
 __Input Gates__: 1
 __Output Gates__: 1
@@ -629,7 +629,7 @@ The measure module tracks latencies, packets per second, and other statistics.
 It should be paired with a Timestamp module, which attaches a timestamp to packets.
 The measure module will log how long (in nanoseconds) it has been for each packet it received since it was timestamped.
 This module is somewhat experimental and undergoing various changes.
-There is a test for the the Measure module in [`bessctl/module_tests/timestamp.py`](https://github.com/NetSys/bess/blob/master/bessctl/module_tests/timestamp.py).
+There is a test for the the Measure module in [`bessctl/module_tests/timestamp.py`](https://github.com/omec-project/bess/blob/master/bessctl/module_tests/timestamp.py).
 
 __Input Gates__: 1
 __Output Gates__: 1
@@ -784,7 +784,7 @@ rewriting packet source addresses with external addresses as specified,
 and destination addresses for packets on the reverse direction.
 L3/L4 checksums are updated correspondingly.
 To see an example of NAT in use, see:
-[`bess/bessctl/conf/samples/nat.bess`](https://github.com/NetSys/bess/blob/master/bessctl/conf/samples/nat.bess)
+[`bess/bessctl/conf/samples/nat.bess`](https://github.com/omec-project/bess/blob/master/bessctl/conf/samples/nat.bess)
 
 Currently only supports TCP/UDP/ICMP.
 Note that address/port in packet payload (e.g., FTP) are NOT translated.
@@ -1170,7 +1170,7 @@ to balance traffic across gates per-packet or per-batch.
 ### SetMetadata()
 The SetMetadata module adds metadata attributes to packets, which are not stored
 or sent out with packet data. For examples of SetMetadata use, see
-[`bess/bessctl/conf/attr_match.bess`](https://github.com/NetSys/bess/blob/master/bessctl/conf/metadata/attr_match.bess)
+[`bess/bessctl/conf/attr_match.bess`](https://github.com/omec-project/bess/blob/master/bessctl/conf/metadata/attr_match.bess)
 
 __Input Gates__: 1
 __Output Gates__: 1
@@ -1276,7 +1276,7 @@ Static NAT module implements one-to-one translation of source/destination
 IPv4 addresses. No port number is translated.
 L3/L4 checksums are updated correspondingly.
 To see an example of NAT in use, see:
-[`bess/bessctl/conf/samples/nat.bess`](https://github.com/NetSys/bess/blob/master/bessctl/conf/samples/nat.bess)
+[`bess/bessctl/conf/samples/nat.bess`](https://github.com/omec-project/bess/blob/master/bessctl/conf/samples/nat.bess)
 
 Forward direction (from input gate 0 to output gate 0):
  - Source IP address is updated, from internal to external address.
@@ -1485,7 +1485,7 @@ The WildcardMatch module matches over multiple fields in a packet and
 pushes packets that do match out a specified gate, and those that don't out a default
 gate. WildcardMatch is initialized with the fields it should inspect over,
 rules are added via the `add(...)` function.
-An example of WildcardMatch is in [`bess/bessctl/conf/samples/wildcardmatch.bess`](https://github.com/NetSys/bess/blob/master/bessctl/conf/samples/wildcardmatch.bess)
+An example of WildcardMatch is in [`bess/bessctl/conf/samples/wildcardmatch.bess`](https://github.com/omec-project/bess/blob/master/bessctl/conf/samples/wildcardmatch.bess)
 
 __Input Gates__: 1
 __Output Gates__: many (configurable)

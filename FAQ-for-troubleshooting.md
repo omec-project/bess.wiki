@@ -1,4 +1,4 @@
-This document is new and will be edited as questions come in. If one of your questions isn't answered, try submitting a new [issue](https://github.com/NetSys/bess/issues). 
+This document is new and will be edited as questions come in. If one of your questions isn't answered, try submitting a new [issue](https://github.com/omec-project/bess/issues).
 
 ### Where are logs and error messages stored?
 

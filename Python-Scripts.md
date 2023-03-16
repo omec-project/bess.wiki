@@ -1,4 +1,4 @@
-In the page on [writing a BESS configuration script](https://github.com/NetSys/bess/wiki/Writing-a-BESS-Configuration-Script), we saw how the Python code did:
+In the page on [writing a BESS configuration script](https://github.com/omec-project/bess/wiki/Writing-a-BESS-Configuration-Script), we saw how the Python code did:
 
     global somevar
     somevar = Module(...)
@@ -11,7 +11,7 @@ In this page we cover the gory details, and also the special cases that apply to
 
 In particular, what _exactly_ is (in) our namespace, and how _exactly_ does this all hook together?  The code in `bess/bessctl/sugar.py` has some of the details—for instance, `somevar::Module(...)` is equivalent to writing `__bess_module__('somevar', 'Module', ...)`—but a few key items are scattered elsewhere in the BESS CLI and related code.
 
-**All of the C++ modules are inserted into this namespace** as global names.  This means both regular module classes and port driver classes.  This means that all the C++ names for C++ modules (see [Writing Your Own Module](https://github.com/NetSys/bess/wiki/Writing-Your-Own-Module)) must be kept different from all the C++ names for C++ ports (see [Built In Modules and Ports](https://github.com/NetSys/bess/wiki/Built-In-Modules-and-Ports)).  The C++ code already ensures the module names are unique, and that the port names are unique, but if you accidentally duplicate a port name in a new module, scripts will no longer function.
+**All of the C++ modules are inserted into this namespace** as global names.  This means both regular module classes and port driver classes.  This means that all the C++ names for C++ modules (see [Writing Your Own Module](https://github.com/omec-project/bess/wiki/Writing-Your-Own-Module)) must be kept different from all the C++ names for C++ ports (see [Built In Modules and Ports](https://github.com/omec-project/bess/wiki/Built-In-Modules-and-Ports)).  The C++ code already ensures the module names are unique, and that the port names are unique, but if you accidentally duplicate a port name in a new module, scripts will no longer function.
 
 # The namespace of a BESS script
 

@@ -4,9 +4,9 @@ Working with Ports operates in two stages. You create a port in your configurati
 
 # Connecting BESS to a Network Interface using DPDK
 
-BESS utilizes DPDK Poll-Mode Drivers (PMDs) to perform high-performance packet I/O with direct hardware NIC access. To use PMDs, first you need to unbind network interfaces from Linux kernel device drivers, then bind them to a [special module](http://dpdk.org/doc/guides/linux_gsg/build_dpdk.html?highlight=uio_pci_generic#loading-modules-to-enable-userspace-io-for-dpdk) (`uio_pci_generic`, `vfio-pci`, or `igb_uio`) to enable user-space I/O. 
+BESS utilizes DPDK Poll-Mode Drivers (PMDs) to perform high-performance packet I/O with direct hardware NIC access. To use PMDs, first you need to unbind network interfaces from Linux kernel device drivers, then bind them to a [special module](http://dpdk.org/doc/guides/linux_gsg/build_dpdk.html?highlight=uio_pci_generic#loading-modules-to-enable-userspace-io-for-dpdk) (`uio_pci_generic`, `vfio-pci`, or `igb_uio`) to enable user-space I/O.
 
-## Creating a port for a Network Interface  
+## Creating a port for a Network Interface
 
 DPDK provides a script to (un)bind network interfaces. The following command with `--status` can be used to list all network interfaces in the system.
 
@@ -31,6 +31,8 @@ Other network devices
 ```
 
 Suppose we want the Intel X552 dual-port NIC (03:00.0 and 03:00.1) to be used by BESS. These ports are currently used by the kernel `ixgbe` driver as `eth0` and `eth1`. The command below binds the ports to `uio_pci_generic` for user-space I/O.
+
+> NOTE: If you connect to a server with ssh connection, do not unbind the interface on which the connection is running.
 
 ```sh
 $ sudo modprobe uio_pci_generic
@@ -58,8 +60,6 @@ Other network devices
 <none>
 ```
 
-> NOTE: If you connect to a server with ssh connection, do not unbind the interface on which the connection is running.
-
 ## Using the Network Interface with your BESS Script
 
 Now that you have configured your network interface to use the DPDK driver, BESS can automatically find it when it starts up. To create a port connecting to that driver, you can add the following to your script:
@@ -74,16 +74,16 @@ This tells BESS to create a port connecting to the first of your network interfa
 You can write out packets to this port just like Sink() with
 
     output0::QueueOut(port=myport, qid=0) #This module will write to myport on queue 0
-    output1::QueueOut(port=myport, qid=1) #This module will write to myport on queue 1   
+    output1::QueueOut(port=myport, qid=1) #This module will write to myport on queue 1
 
 # Connecting VMs to BESS with Vhost Ports
 
-BESS also supports DPDK Vhost PMD ports, which can be used forward packets between virtual machines. Creating a Vhost PMD port is very much like creating a physical PMD port, but instead of passing the constructor a PCI address or a DPDK port ID, you pass in a DPDK vdev specifier. The command below will create a new Vhost-backed `PMDPort` with a single queue and a chardev at `/tmp/my_vhost.sock`. For a more detailed description of the fields you can set see the [DPDK documentation](http://dpdk.org/doc/guides-16.07/nics/vhost.html).
+BESS also supports DPDK Vhost PMD ports, which can be used to forward packets between virtual machines. Creating a Vhost PMD port is very much like creating a physical PMD port, but instead of passing the constructor a PCI address or a DPDK port ID, you pass in a DPDK vdev specifier. The command below will create a new Vhost-backed `PMDPort` with a single queue and a chardev at `/tmp/my_vhost.sock`. For a more detailed description of the fields you can set see the [DPDK documentation](http://dpdk.org/doc/guides-16.07/nics/vhost.html).
 
     my_vhost::PMDPort(name='my_vhost', vdev='eth_vhost0,iface=/tmp/my_vhost.sock,queues=1')
 
 You can now use `my_vhost` and other Vhost ports you create in combination with any number of bess modules, to connect VMs and process the packets flowing between them.
- 
+
 If you're using Qemu as your VMM, you can connect `my_vport` to a VM with a command line like this.
 
     qemu-system-x86_64 <other args...>
@@ -93,7 +93,7 @@ If you're using Qemu as your VMM, you can connect `my_vport` to a VM with a comm
 
 # Connecting VMs and Containers with BESS VPorts
 
-BESS also has support for interfaces called `VPort`s which are exposed to the kernel. If you want to connect containers to BESS, a `VPort` is the way to go. `VPort`s require the BESS kernel module. See [here](https://github.com/NetSys/bess/wiki/Build-and-Install-BESS#and-build) for how to build and load the BESS kernel module.
+BESS also has support for interfaces called `VPort`s which are exposed to the kernel. If you want to connect containers to BESS, a `VPort` is the way to go. `VPort`s require the BESS kernel module. See [here](https://github.com/omec-project/bess/wiki/Build-and-Install-BESS#and-build) for how to build and load the BESS kernel module.
 
 With the BESS kernel module built and loaded we can now create `VPorts` and use them to provide networking between containers.
 
@@ -104,7 +104,7 @@ docker pull ubuntu
 docker run -i -d --net=none --name=vport_test ubuntu /usr/bin/tail -f /dev/null
 ```
 
-Currently `vport_test` has no network interfaces. You need to write a [bessctl script](https://github.com/NetSys/bess/wiki/Writing-a-BESS-Configuration-Script) to create and plumb together the interfaces that will allow the host (or other containers) to talk to `vport_test`. Let's do that step-by-step (skip to the bottom of this section for the complete script).
+Currently `vport_test` has no network interfaces. You need to write a [bessctl script](https://github.com/omec-project/bess/wiki/Writing-a-BESS-Configuration-Script) to create and plumb together the interfaces that will allow the host (or other containers) to talk to `vport_test`. Let's do that step-by-step (skip to the bottom of this section for the complete script).
 
 First, create a `VPort` and attach it to `vport_test` by adding the following to your bessctl script.
 

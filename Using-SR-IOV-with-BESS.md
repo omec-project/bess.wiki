@@ -1,4 +1,4 @@
-(tested with QEMU 2.5)
+> Tested with QEMU 2.5
 
 ## Host Setup
 

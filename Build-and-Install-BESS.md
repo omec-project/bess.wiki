@@ -34,8 +34,10 @@ Once you have your host configured, go ahead and clone the BESS codebase and cd 
 On Ubuntu 20.04 you can install all of the BESS build dependencies with the following commmands:
 
 ```
-sudo apt install -y apt-transport-https g++ libunwind-dev liblzma-dev libpcap-dev libssl-dev libnuma-dev libgflags-dev libgoogle-glog-dev libgraph-easy-perl libgtest-dev libgrpc++-dev libprotobuf-dev libc-ares-dev libbenchmark-dev make meson pkgconf protobuf-compiler-grpc zlib1g-dev python3-pip
-# The following packages are needed to run bessctl
+sudo apt install -y apt-transport-https g++ libunwind-dev liblzma-dev libpcap-dev libssl-dev libnuma-dev \
+                    libgflags-dev libgoogle-glog-dev libgraph-easy-perl libgtest-dev libgrpc++-dev \
+                    libprotobuf-dev libc-ares-dev libbenchmark-dev make meson pkgconf \
+                    protobuf-compiler-grpc zlib1g-dev python3-pip
 sudo pip install grpcio protobuf scapy iptools psutil pyroute2
 ```
 
@@ -52,7 +54,7 @@ Every time you reboot the system, you have to set up hugepages. Note that this s
 
 ## And build!
 
-Return to your `bess/` directory (the downloaded, cloned repository) and run `./build.py`. This should build BESS for you.
+Return to your `bess/` directory (the downloaded, cloned repository) and run `sudo ./build.py`. This should build BESS for you.
 
 # Start up BESS and run a sample configuration
 
